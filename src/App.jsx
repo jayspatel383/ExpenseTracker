@@ -10,6 +10,7 @@ import Header from './components/Header'
 import SalaryCard from './components/SalaryCard'
 import SavingsSummary from './components/SavingsSummary'
 import SummaryCards from './components/SummaryCards'
+import { CurrencyProvider } from './context/CurrencyContext'
 import { useExpenses } from './hooks/useExpenses'
 import { useFixedExpenses } from './hooks/useFixedExpenses'
 import { useSalary } from './hooks/useSalary'
@@ -23,7 +24,6 @@ export default function App() {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    // Listen first, so we catch the SIGNED_IN event that fires after a magic-link redirect
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, session) => {
@@ -31,7 +31,6 @@ export default function App() {
       setLoading(false)
     })
 
-    // Then fetch the current session (covers page reload with existing token)
     supabase.auth.getSession().then(({ data: { session } }) => {
       setSession(session)
       setLoading(false)
@@ -52,13 +51,16 @@ export default function App() {
     return <AuthScreen />
   }
 
-  return <MainApp session={session} />
+  return (
+    <CurrencyProvider>
+      <MainApp session={session} />
+    </CurrencyProvider>
+  )
 }
 
 function MainApp({ session }) {
   const { expenses, addExpense, deleteExpense } = useExpenses()
-  const { fixedExpenses, addFixed, deleteFixed, toggleActive } =
-  useFixedExpenses()
+  const { fixedExpenses, addFixed, deleteFixed, toggleActive } = useFixedExpenses()
   const { salary, setSalary } = useSalary()
   const { theme, toggle } = useTheme()
 
@@ -93,20 +95,17 @@ function MainApp({ session }) {
       />
 
       <main className="mx-auto max-w-6xl space-y-4 px-4 py-6 md:px-8">
-        {/* Row 1: Salary + Savings */}
         <div className="grid gap-4 md:grid-cols-2">
           <SalaryCard salary={salary} onSave={setSalary} />
           <SavingsSummary stats={stats} salary={salary} />
         </div>
 
-        {/* Row 2: Summary cards */}
         <SummaryCards
           expenses={expenses}
           fixedTotal={stats.fixedTotal}
           month={month}
         />
 
-        {/* Row 3: Fixed expenses */}
         <section className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
           <div>
             <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-wide text-amber-600 dark:text-amber-400">
@@ -125,7 +124,6 @@ function MainApp({ session }) {
           />
         </section>
 
-        {/* Row 4: Add variable expense */}
         <section className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
             <Receipt size={14} /> Add expense (this month)
@@ -138,7 +136,6 @@ function MainApp({ session }) {
           </div>
         </section>
 
-        {/* Row 5: Filters */}
         <div className="flex flex-wrap items-center gap-2">
           <div className="flex items-center gap-1.5 text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
             <Search size={13} /> Filters
@@ -172,7 +169,6 @@ function MainApp({ session }) {
           )}
         </div>
 
-        {/* Row 6: List + chart */}
         <div className="grid gap-4 md:grid-cols-2">
           <ExpenseList items={filtered} onDelete={deleteExpense} />
           <CategoryChart expenses={filtered} />

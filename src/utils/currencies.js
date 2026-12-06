@@ -1,0 +1,17 @@
+export const CURRENCIES = [
+  { code: 'USD', label: 'US Dollar' },
+  { code: 'EUR', label: 'Euro' },
+  { code: 'GBP', label: 'British Pound' },
+  { code: 'INR', label: 'Indian Rupee' },
+  { code: 'JPY', label: 'Japanese Yen' },
+  { code: 'AUD', label: 'Australian Dollar' },
+  { code: 'CAD', label: 'Canadian Dollar' },
+  { code: 'CHF', label: 'Swiss Franc' },
+  { code: 'CNY', label: 'Chinese Yuan' },
+  { code: 'SGD', label: 'Singapore Dollar' },
+  { code: 'AED', label: 'UAE Dirham' },
+  { code: 'BRL', label: 'Brazilian Real' },
+  { code: 'MXN', label: 'Mexican Peso' },
+  { code: 'ZAR', label: 'South African Rand' },
+  { code: 'KRW', label: 'Korean Won' },
+]

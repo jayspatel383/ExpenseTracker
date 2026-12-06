@@ -1,7 +1,10 @@
 import { Power, Repeat, Trash2 } from 'lucide-react'
-import { formatCurrency, formatMonth } from '../utils/format'
+import { useCurrency } from '../context/CurrencyContext'
+import { formatRange } from '../utils/format'
 
 export default function FixedExpenseList({ items, onDelete, onToggle }) {
+  const { format } = useCurrency()
+
   if (!items.length) {
     return (
       <div className="mt-4 flex flex-col items-center justify-center gap-1 py-8 text-center">
@@ -41,13 +44,13 @@ export default function FixedExpenseList({ items, onDelete, onToggle }) {
                 {f.name}
               </div>
               <div className="text-[11px] text-slate-400 dark:text-slate-500">
-                {f.category} · from {formatMonth(f.startMonth)}
+                {f.category} · {formatRange(f.startMonth, f.endMonth)}
               </div>
             </div>
           </div>
           <div className="flex items-center gap-3">
             <span className="text-sm font-semibold tabular-nums text-slate-900 dark:text-slate-100">
-              {formatCurrency(f.amount)}
+              {format(f.amount)}
               <span className="text-xs font-normal text-slate-400">/mo</span>
             </span>
             <button

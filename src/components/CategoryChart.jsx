@@ -1,12 +1,16 @@
 import { PieChart as PieIcon } from 'lucide-react'
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts'
-import { formatCurrency } from '../utils/format'
+import { useCurrency } from '../context/CurrencyContext'
 
 const COLORS = ['#3b82f6', '#f97316', '#10b981', '#a855f7', '#ef4444', '#eab308', '#64748b']
 
 export default function CategoryChart({ expenses }) {
+  const { format } = useCurrency()
+
   const byCat = {}
-  expenses.forEach((e) => { byCat[e.category] = (byCat[e.category] || 0) + e.amount })
+  expenses.forEach((e) => {
+    byCat[e.category] = (byCat[e.category] || 0) + e.amount
+  })
   const data = Object.entries(byCat).map(([name, value]) => ({ name, value }))
   const total = data.reduce((s, d) => s + d.value, 0)
 
@@ -17,7 +21,7 @@ export default function CategoryChart({ expenses }) {
           By category
         </span>
         <span className="text-xs text-slate-400 dark:text-slate-500 tabular-nums">
-          {formatCurrency(total)}
+          {format(total)}
         </span>
       </div>
 
@@ -48,7 +52,7 @@ export default function CategoryChart({ expenses }) {
                 ))}
               </Pie>
               <Tooltip
-                formatter={(value) => formatCurrency(value)}
+                formatter={(value) => format(value)}
                 contentStyle={{
                   borderRadius: 12,
                   border: '1px solid #e2e8f0',
@@ -59,8 +63,14 @@ export default function CategoryChart({ expenses }) {
           </ResponsiveContainer>
           <div className="-mt-3 flex flex-wrap justify-center gap-x-3 gap-y-1">
             {data.map((d, i) => (
-              <div key={d.name} className="flex items-center gap-1.5 text-[11px] text-slate-600 dark:text-slate-400">
-                <span className="h-2 w-2 rounded-full" style={{ backgroundColor: COLORS[i % COLORS.length] }} />
+              <div
+                key={d.name}
+                className="flex items-center gap-1.5 text-[11px] text-slate-600 dark:text-slate-400"
+              >
+                <span
+                  className="h-2 w-2 rounded-full"
+                  style={{ backgroundColor: COLORS[i % COLORS.length] }}
+                />
                 {d.name}
               </div>
             ))}

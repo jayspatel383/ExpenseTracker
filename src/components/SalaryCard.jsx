@@ -1,8 +1,9 @@
 import { Banknote, Check, Pencil, X } from 'lucide-react'
 import { useState } from 'react'
-import { formatCurrency } from '../utils/format'
+import { useCurrency } from '../context/CurrencyContext'
 
 export default function SalaryCard({ salary, onSave }) {
+  const { format } = useCurrency()
   const [editing, setEditing] = useState(salary === 0)
   const [value, setValue] = useState(salary || '')
 
@@ -32,7 +33,7 @@ export default function SalaryCard({ salary, onSave }) {
             onChange={(e) => setValue(e.target.value)}
             placeholder="3000"
             className="w-full max-w-[180px] rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-lg font-semibold tabular-nums text-slate-900 transition focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/30 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:focus:bg-slate-800"
-/>
+          />
           <button
             type="submit"
             className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600 text-white transition hover:bg-blue-700"
@@ -54,10 +55,13 @@ export default function SalaryCard({ salary, onSave }) {
       ) : (
         <div className="mt-2 flex items-center gap-3">
           <div className="text-3xl font-bold tabular-nums text-slate-900 dark:text-slate-100">
-            {formatCurrency(salary)}
+            {format(salary)}
           </div>
           <button
-            onClick={() => { setValue(salary); setEditing(true) }}
+            onClick={() => {
+              setValue(salary)
+              setEditing(true)
+            }}
             className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
             aria-label="Edit salary"
           >

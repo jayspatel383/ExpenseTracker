@@ -1,5 +1,5 @@
 import { Receipt, Trash2 } from 'lucide-react'
-import { formatCurrency } from '../utils/format'
+import { useCurrency } from '../context/CurrencyContext'
 
 const CATEGORY_COLORS = {
   Food: 'bg-orange-100 text-orange-700 dark:bg-orange-950/50 dark:text-orange-300',
@@ -12,6 +12,8 @@ const CATEGORY_COLORS = {
 }
 
 export default function ExpenseList({ items, onDelete }) {
+  const { format } = useCurrency()
+
   return (
     <div className="rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
       <div className="flex items-center justify-between border-b border-slate-100 px-5 py-3 dark:border-slate-800">
@@ -41,19 +43,25 @@ export default function ExpenseList({ items, onDelete }) {
               className="group flex items-center justify-between gap-3 px-5 py-3 transition hover:bg-slate-50 dark:hover:bg-slate-800/50"
             >
               <div className="flex min-w-0 items-center gap-3">
-                <span className={`shrink-0 rounded-md px-2 py-1 text-[11px] font-semibold ${CATEGORY_COLORS[e.category] || CATEGORY_COLORS.Other}`}>
+                <span
+                  className={`shrink-0 rounded-md px-2 py-1 text-[11px] font-semibold ${
+                    CATEGORY_COLORS[e.category] || CATEGORY_COLORS.Other
+                  }`}
+                >
                   {e.category}
                 </span>
                 <div className="min-w-0">
                   <div className="truncate text-sm text-slate-700 dark:text-slate-200">
                     {e.note || '—'}
                   </div>
-                  <div className="text-[11px] text-slate-400 dark:text-slate-500">{e.date}</div>
+                  <div className="text-[11px] text-slate-400 dark:text-slate-500">
+                    {e.date}
+                  </div>
                 </div>
               </div>
               <div className="flex items-center gap-3">
                 <span className="text-sm font-semibold tabular-nums text-slate-900 dark:text-slate-100">
-                  {formatCurrency(e.amount)}
+                  {format(e.amount)}
                 </span>
                 <button
                   onClick={() => onDelete(e.id)}

@@ -5,9 +5,12 @@ import {
   TrendingDown,
   TrendingUp,
 } from 'lucide-react'
-import { formatCurrency, formatMonth } from '../utils/format'
+import { useCurrency } from '../context/CurrencyContext'
+import { formatMonth } from '../utils/format'
 
 export default function SavingsSummary({ stats, salary }) {
+  const { format } = useCurrency()
+
   if (!salary) {
     return (
       <div className="rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-800 dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-amber-300">
@@ -22,7 +25,6 @@ export default function SavingsSummary({ stats, salary }) {
   const over = stats.savings < 0
   const good = stats.rate >= 20
 
-  // Stacked bar: scale to whatever is bigger — salary or actual spending
   const base = Math.max(salary, stats.fixedTotal + stats.variableSpent, 1)
   const fixedPct = (stats.fixedTotal / base) * 100
   const variablePct = (stats.variableSpent / base) * 100
@@ -54,7 +56,7 @@ export default function SavingsSummary({ stats, salary }) {
                 : 'text-emerald-600 dark:text-emerald-400'
             }`}
           >
-            {formatCurrency(Math.abs(stats.savings))}
+            {format(Math.abs(stats.savings))}
           </div>
         </div>
         <div className="flex flex-col items-end gap-1">
@@ -67,7 +69,6 @@ export default function SavingsSummary({ stats, salary }) {
         </div>
       </div>
 
-      {/* Stacked bar */}
       <div className="mt-4">
         <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
           <div
@@ -87,25 +88,22 @@ export default function SavingsSummary({ stats, salary }) {
         <div className="mt-2 flex flex-wrap justify-between gap-x-3 gap-y-1 text-[11px] text-slate-500 dark:text-slate-400">
           <span className="flex items-center gap-1">
             <span className="h-2 w-2 rounded-full bg-amber-400" />
-            Fixed{' '}
-            <span className="tabular-nums">{formatCurrency(stats.fixedTotal)}</span>
+            Fixed <span className="tabular-nums">{format(stats.fixedTotal)}</span>
           </span>
           <span className="flex items-center gap-1">
             <span className="h-2 w-2 rounded-full bg-rose-400" />
-            Variable{' '}
-            <span className="tabular-nums">{formatCurrency(stats.variableSpent)}</span>
+            Variable <span className="tabular-nums">{format(stats.variableSpent)}</span>
           </span>
           <span className="flex items-center gap-1">
             <span className="h-2 w-2 rounded-full bg-emerald-400" />
             Savings{' '}
             <span className="tabular-nums">
-              {formatCurrency(Math.max(stats.savings, 0))}
+              {format(Math.max(stats.savings, 0))}
             </span>
           </span>
         </div>
       </div>
 
-      {/* Daily budgets */}
       <div
         className={`mt-4 grid gap-3 ${
           stats.isCurrentMonth ? 'grid-cols-2' : 'grid-cols-1'
@@ -114,10 +112,10 @@ export default function SavingsSummary({ stats, salary }) {
         {stats.isCurrentMonth && (
           <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60">
             <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
-              <Target size={12} /> Daily Budget
+              <Target size={12} /> Daily limit
             </div>
             <div className="mt-1 text-base font-semibold tabular-nums text-slate-900 dark:text-slate-100">
-              {formatCurrency(stats.safeDaily)}
+              {format(stats.safeDaily)}
             </div>
             <div className="text-[11px] text-slate-400 dark:text-slate-500">
               {stats.daysLeft} days left
@@ -126,10 +124,10 @@ export default function SavingsSummary({ stats, salary }) {
         )}
         <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60">
           <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
-            <Calendar size={12} /> Avg / day
+            <Calendar size={12} /> Avg daily
           </div>
           <div className="mt-1 text-base font-semibold tabular-nums text-slate-900 dark:text-slate-100">
-            {formatCurrency(stats.baseDaily)}
+            {format(stats.baseDaily)}
           </div>
           <div className="text-[11px] text-slate-400 dark:text-slate-500">
             disposable ÷ {stats.dim} days
@@ -139,7 +137,7 @@ export default function SavingsSummary({ stats, salary }) {
 
       {over && (
         <div className="mt-3 rounded-lg bg-rose-50 px-3 py-2 text-xs text-rose-700 dark:bg-rose-950/30 dark:text-rose-300">
-          Over budget by {formatCurrency(Math.abs(stats.savings))}. Reduce variable spending to recover.
+          Over budget by {format(Math.abs(stats.savings))}. Reduce variable spending to recover.
         </div>
       )}
     </div>

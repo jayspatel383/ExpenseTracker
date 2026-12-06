@@ -1,7 +1,9 @@
 import { CalendarDays, Flame, Receipt, Wallet } from 'lucide-react'
-import { currentMonth, formatCurrency, formatMonth } from '../utils/format'
+import { useCurrency } from '../context/CurrencyContext'
+import { currentMonth, formatMonth } from '../utils/format'
 
 export default function SummaryCards({ expenses, fixedTotal = 0, month = '' }) {
+  const { format } = useCurrency()
   const mk = month || currentMonth()
 
   const total = expenses.reduce((s, e) => s + e.amount, 0)
@@ -18,26 +20,26 @@ export default function SummaryCards({ expenses, fixedTotal = 0, month = '' }) {
   const cards = [
     {
       label: 'Fixed / month',
-      value: formatCurrency(fixedTotal),
+      value: format(fixedTotal),
       icon: Wallet,
       iconBg: 'bg-amber-100 text-amber-600 dark:bg-amber-950/50 dark:text-amber-400',
     },
     {
       label: month ? `Variable · ${formatMonth(mk)}` : 'Variable this month',
-      value: formatCurrency(thisMonth),
+      value: format(thisMonth),
       icon: CalendarDays,
       iconBg: 'bg-rose-100 text-rose-600 dark:bg-rose-950/50 dark:text-rose-400',
     },
     {
       label: 'Total spent',
-      value: formatCurrency(total),
+      value: format(total),
       icon: Receipt,
       iconBg: 'bg-blue-100 text-blue-600 dark:bg-blue-950/50 dark:text-blue-400',
     },
     {
       label: 'Top category',
       value: top ? top[0] : '—',
-      sub: top ? formatCurrency(top[1]) : null,
+      sub: top ? format(top[1]) : null,
       icon: Flame,
       iconBg: 'bg-orange-100 text-orange-600 dark:bg-orange-950/50 dark:text-orange-400',
     },
